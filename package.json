@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lint:style": "stylelint \"src/**/*.{css,scss}\""
   },
   "dependencies": {
     "next": "16.5.2",
@@ -14,13 +15,16 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
-    "tailwindcss": "4.3.3",
+    "sass": "^1.109.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-order": "^9.0.0",
     "typescript": "^5"
   }
 }

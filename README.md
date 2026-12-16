@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dfluid-assignment
 
-## Getting Started
-
-First, run the development server:
+## 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 명령어 | 설명 |
+| --- | --- |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run build` | 프로덕션 빌드 |
+| `npm run lint` | ESLint 검사 |
+| `npm run lint:style` | Stylelint 검사 (SCSS) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 기술 스택
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 16 (App Router), React 19, TypeScript
+- SCSS + Stylelint
 
-## Learn More
+## 폴더 구조
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                  라우팅 전용 (page, layout, loading, error)
+    _components/        해당 페이지에서만 쓰는 컴포넌트
+  features/             기능(도메인) 단위 묶음
+    [기능명]/
+      components/
+      hooks/
+      api.ts
+      types.ts
+  components/
+    ui/                 공용 UI (Button, Modal 등)
+    layout/             공용 레이아웃 (Header, Footer 등)
+  hooks/                여러 기능에서 함께 쓰는 훅
+  lib/                  fetch 래퍼, 유틸, 상수
+  styles/               공용 SCSS (변수, 믹스인)
+  types/                전역 공용 타입
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 구조를 이렇게 잡은 이유
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/`은 라우팅만 맡고, 그 외 코드는 `app/` 밖에 둬서 라우트와 로직을 분리했습니다.
+- 한 페이지에서만 쓰는 코드는 페이지 옆 `_components/`에 둡니다. `_` 폴더는 Next.js 라우팅에서 제외됩니다.
+- 기능 단위 코드는 `features/`에 모아 관련 파일을 한곳에서 찾을 수 있게 했습니다.
+- 두 곳 이상에서 쓰이게 되면 `components/`, `hooks/`, `lib/`로 올립니다.
 
-## Deploy on Vercel
+### 규칙
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- import 경로는 `@/*` 별칭 하나로 통일합니다.
+- `'use client'`는 상호작용이 필요한 컴포넌트에만 붙이고, 페이지는 서버 컴포넌트로 둡니다.
+- 폴더는 kebab-case, 컴포넌트 파일은 PascalCase로 작성합니다.
