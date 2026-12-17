@@ -1,3 +1,27 @@
+// 디자인 토큰: https://recruit.dfluid.kr/spec.html (1680px 폭 기준)
+:root {
+  --font-heading: var(--font-exo-2), sans-serif;
+  --font-body: var(--font-montserrat), sans-serif;
+  --letter-spacing: -0.015em;
+  --color-background: #fff;
+  --color-text: #000;
+  --color-text-body: rgb(0 0 0 / 80%);
+  --color-link: #18a0fb;
+  --color-link-hover: #087dc3;
+  --color-card: #ececec;
+  --color-slider-track: #999;
+  --color-filter-border: rgb(0 0 0 / 50%);
+  --color-overlay: rgb(0 0 0 / 50%);
+  --color-on-image-body: rgb(255 255 255 / 80%);
+  --color-on-image-caption: rgb(255 255 255 / 60%);
+  --color-on-image-divider: rgb(255 255 255 / 50%);
+  --color-input-background: rgb(255 255 255 / 10%);
+  --color-valid: #00c300;
+  --color-invalid: #f63;
+  --container-max: 1680px;
+  --container-padding: 80px;
+}
+
 *,
 *::before,
 *::after {
@@ -6,4 +30,36 @@
 
 body {
   margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing);
+  background-color: var(--color-background);
+}
+
+.container {
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  max-inline-size: var(--container-max);
+}
+
+// 1·3번째 섹션 제목
+.section-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+// 화면에는 숨기고 스크린 리더에는 읽히게
+.visually-hidden {
+  overflow: hidden;
+  position: absolute;
+  margin: -1px;
+  padding: 0;
+  block-size: 1px;
+  inline-size: 1px;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
 }
