@@ -1,5 +1,6 @@
 import { YEAR_MAX, YEAR_MIN } from "../constants";
 import type { YearRange } from "../types";
+import styles from "./YearRangeSlider.module.scss";
 
 interface YearRangeSliderProps {
   value: YearRange;
@@ -11,9 +12,9 @@ export function YearRangeSlider({ value, onChange }: YearRangeSliderProps) {
   const [from, to] = value;
 
   return (
-    <div className="year-range-slider" role="group" aria-label="Filter by year">
+    <div className={styles.slider} role="group" aria-label="Filter by year">
       <input
-        className="year-range-slider-input"
+        className={styles.input}
         type="range"
         min={YEAR_MIN}
         max={YEAR_MAX}
@@ -22,7 +23,7 @@ export function YearRangeSlider({ value, onChange }: YearRangeSliderProps) {
         onChange={(event) => onChange([Math.min(Number(event.target.value), to), to])}
       />
       <input
-        className="year-range-slider-input"
+        className={styles.input}
         type="range"
         min={YEAR_MIN}
         max={YEAR_MAX}

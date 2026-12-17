@@ -6,6 +6,7 @@ import { DEFAULT_YEAR_RANGE } from "../constants";
 import type { Landmark, RegionFilter, YearRange } from "../types";
 import { filterLandmarks } from "../utils";
 import { LandmarkCard } from "./LandmarkCard";
+import styles from "./LandmarkExplorer.module.scss";
 import { RegionTabs } from "./RegionTabs";
 import { YearRangeSlider } from "./YearRangeSlider";
 
@@ -21,12 +22,12 @@ export function LandmarkExplorer({ landmarks }: LandmarkExplorerProps) {
 
   return (
     <>
-      <div className="landmark-filters">
+      <div className={styles.filters}>
         <RegionTabs value={region} onChange={setRegion} />
         <YearRangeSlider value={yearRange} onChange={setYearRange} />
       </div>
       {visibleLandmarks.length > 0 ? (
-        <ul className="landmark-grid">
+        <ul className={styles.grid}>
           {visibleLandmarks.map((landmark) => (
             <li key={landmark.id}>
               <LandmarkCard landmark={landmark} />
@@ -34,7 +35,7 @@ export function LandmarkExplorer({ landmarks }: LandmarkExplorerProps) {
           ))}
         </ul>
       ) : (
-        <p className="landmark-empty" role="status">
+        <p className={styles.empty} role="status">
           No places match these filters.
         </p>
       )}

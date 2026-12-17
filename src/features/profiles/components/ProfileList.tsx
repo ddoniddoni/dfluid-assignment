@@ -4,6 +4,7 @@ import { shuffle } from "@/lib/shuffle";
 
 import { PROFILES } from "../data";
 import { ProfileCard } from "./ProfileCard";
+import styles from "./ProfileList.module.scss";
 
 export async function ProfileList() {
   // 프리렌더 결과에 순서가 굳지 않도록, 요청 시점에 섞는다
@@ -11,7 +12,7 @@ export async function ProfileList() {
   const profiles = shuffle(PROFILES);
 
   return (
-    <ul className="profile-list">
+    <ul className={styles.list}>
       {profiles.map((profile) => (
         <li key={profile.id}>
           <ProfileCard profile={profile} />
@@ -23,9 +24,9 @@ export async function ProfileList() {
 
 export function ProfileListFallback() {
   return (
-    <ul className="profile-list" aria-hidden="true">
+    <ul className={styles.list} aria-hidden="true">
       {PROFILES.map((profile) => (
-        <li key={profile.id} className="profile-card is-placeholder" />
+        <li key={profile.id} className={styles.placeholder} />
       ))}
     </ul>
   );

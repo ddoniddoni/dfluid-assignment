@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useState } from "react";
 
 import { getEmailStatus } from "../utils";
+import styles from "./NewsletterForm.module.scss";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -20,14 +21,15 @@ export function NewsletterForm() {
   };
 
   return (
-    <form className="newsletter-form" noValidate onSubmit={handleSubmit}>
-      <label className="newsletter-form-label" htmlFor={inputId}>
+    <form className={styles.form} noValidate onSubmit={handleSubmit}>
+      <label className={styles.label} htmlFor={inputId}>
         Subscribe to our newsletter
       </label>
-      <div className={`newsletter-form-field is-${status}`}>
+      {/* 테두리 색은 data-status(idle | valid | invalid)로 스타일링한다 */}
+      <div className={styles.field} data-status={status}>
         <input
           id={inputId}
-          className="newsletter-form-input"
+          className={styles.input}
           type="email"
           name="email"
           autoComplete="email"
@@ -37,15 +39,11 @@ export function NewsletterForm() {
           aria-invalid={isInvalid}
           aria-describedby={errorId}
         />
-        <button
-          className="newsletter-form-submit"
-          type="submit"
-          disabled={status !== "valid"}
-        >
+        <button className={styles.submit} type="submit" disabled={status !== "valid"}>
           <Image src="/images/icon-send.png" alt="Subscribe" width={32} height={32} />
         </button>
       </div>
-      <p id={errorId} className="newsletter-form-error" aria-live="polite">
+      <p id={errorId} className={styles.error} aria-live="polite">
         {isInvalid ? "Please enter a valid email!" : ""}
       </p>
     </form>

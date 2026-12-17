@@ -1,5 +1,6 @@
 import { REGION_FILTERS } from "../constants";
 import type { RegionFilter } from "../types";
+import styles from "./RegionTabs.module.scss";
 
 interface RegionTabsProps {
   value: RegionFilter;
@@ -8,22 +9,19 @@ interface RegionTabsProps {
 
 export function RegionTabs({ value, onChange }: RegionTabsProps) {
   return (
-    <div className="region-tabs" role="group" aria-label="Filter by continent">
-      {REGION_FILTERS.map((filter) => {
-        const isActive = filter.value === value;
-
-        return (
-          <button
-            key={filter.value}
-            className={`region-tabs-item${isActive ? " is-active" : ""}`}
-            type="button"
-            aria-pressed={isActive}
-            onClick={() => onChange(filter.value)}
-          >
-            {filter.label}
-          </button>
-        );
-      })}
+    <div className={styles.tabs} role="group" aria-label="Filter by continent">
+      {REGION_FILTERS.map((filter) => (
+        // 선택 상태는 aria-pressed로 스타일링한다
+        <button
+          key={filter.value}
+          className={styles.tab}
+          type="button"
+          aria-pressed={filter.value === value}
+          onClick={() => onChange(filter.value)}
+        >
+          {filter.label}
+        </button>
+      ))}
     </div>
   );
 }
