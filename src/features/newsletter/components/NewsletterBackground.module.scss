@@ -15,7 +15,13 @@
 }
 
 .image {
+  transition: opacity 0.5s;
   object-fit: cover;
+
+  // 첫 방문: 사진을 다 받을 때까지 숨겼다가 서서히 나타낸다
+  &[data-loading] {
+    opacity: 0;
+  }
 }
 
 // 사진 출처 (Unsplash API 이용 조건)

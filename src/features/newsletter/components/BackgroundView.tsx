@@ -1,6 +1,7 @@
 "use client";
 
 import Image, { type ImageLoaderProps } from "next/image";
+import { useState } from "react";
 
 import type { BackgroundPhoto } from "../types";
 import styles from "./NewsletterBackground.module.scss";
@@ -19,15 +20,21 @@ function unsplashLoader({ src, width, quality }: ImageLoaderProps) {
 
 interface BackgroundViewProps {
   photo: BackgroundPhoto | null;
+  /** 사진을 다 받은 뒤 서서히 나타나게 한다 */
+  fadeIn?: boolean;
 }
 
-export function BackgroundView({ photo }: BackgroundViewProps) {
+export function BackgroundView({ photo, fadeIn = false }: BackgroundViewProps) {
+  const [isLoaded, setIsLoaded] = useState(false);
+
   return (
     <>
       <div className={styles.background} aria-hidden="true">
         {photo && (
           <Image
             className={styles.image}
+            data-loading={(fadeIn && !isLoaded) || undefined}
+            onLoad={() => setIsLoaded(true)}
             loader={unsplashLoader}
             src={photo.src}
             alt=""

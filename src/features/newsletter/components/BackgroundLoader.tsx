@@ -26,5 +26,5 @@ export function BackgroundLoader() {
     request.then(setPhoto);
   }, []);
 
-  return <BackgroundView photo={photo} />;
+  return <BackgroundView photo={photo} fadeIn />;
 }
