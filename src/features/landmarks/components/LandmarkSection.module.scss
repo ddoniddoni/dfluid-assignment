@@ -1,1 +1,10 @@
-// LandmarkSection 스타일. 클래스: .section
+@use "../../../styles/breakpoints" as bp;
+
+.section {
+  overflow-x: clip;
+  padding-block: 120px 80px;
+
+  @include bp.mobile {
+    padding-block: 80px;
+  }
+}

@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { REGION_FILTERS } from "../constants";
 import type { RegionFilter } from "../types";
 import styles from "./RegionTabs.module.scss";
@@ -7,21 +9,29 @@ interface RegionTabsProps {
   onChange: (value: RegionFilter) => void;
 }
 
+/**
+ * 여러 대륙 중 하나만 고르는 필터라 네이티브 radio 그룹으로 만든다.
+ * 방향키 이동·선택 상태 낭독을 브라우저가 처리하고, 탭 모양은 label에 스타일링한다.
+ */
 export function RegionTabs({ value, onChange }: RegionTabsProps) {
+  const name = useId();
+
   return (
-    <div className={styles.tabs} role="group" aria-label="Filter by continent">
+    <fieldset className={styles.tabs}>
+      <legend className="visually-hidden">Continent</legend>
       {REGION_FILTERS.map((filter) => (
-        // 선택 상태는 aria-pressed로 스타일링한다
-        <button
-          key={filter.value}
-          className={styles.tab}
-          type="button"
-          aria-pressed={filter.value === value}
-          onClick={() => onChange(filter.value)}
-        >
+        <label key={filter.value} className={styles.tab}>
+          <input
+            className="visually-hidden"
+            type="radio"
+            name={name}
+            value={filter.value}
+            checked={filter.value === value}
+            onChange={() => onChange(filter.value)}
+          />
           {filter.label}
-        </button>
+        </label>
       ))}
-    </div>
+    </fieldset>
   );
 }

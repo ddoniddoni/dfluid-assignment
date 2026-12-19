@@ -14,10 +14,12 @@ export function LandmarkCard({ landmark }: LandmarkCardProps) {
     <article className={styles.card}>
       <header className={styles.header}>
         <h3 className={styles.title}>{title}</h3>
-        <span className={styles.year}>{landmark.year}</span>
+        <time className={styles.year} dateTime={String(landmark.year)}>
+          {landmark.year}
+        </time>
       </header>
       <div className={styles.image}>
-        <Image src={landmark.image} alt={title} fill sizes="(min-width: 1680px) 360px, 25vw" />
+        <Image src={landmark.image} alt={title} fill sizes="360px" />
       </div>
       <p className={styles.description}>{landmark.description}</p>
     </article>

@@ -8,6 +8,6 @@ export const REGION_FILTERS: readonly { value: RegionFilter; label: string }[] =
   { value: "oceania", label: "Oceania" },
 ];
 
-export const YEAR_MIN = 1000;
-export const YEAR_MAX = 2000;
-export const DEFAULT_YEAR_RANGE: YearRange = [YEAR_MIN, YEAR_MAX];
+/** 연도 슬라이더의 눈금 (시안 기준) */
+export const YEAR_STOPS: readonly number[] = [1000, 1300, 1700, 2000];
+export const DEFAULT_YEAR_RANGE: YearRange = [1000, 2000];

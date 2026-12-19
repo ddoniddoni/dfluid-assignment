@@ -1,1 +1,55 @@
-// LandmarkCard 스타일. 클래스: .card .header .title .year .image .description
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 20px 20px;
+  block-size: 100%;
+  min-block-size: 415px;
+  border-radius: 10px;
+  background-color: var(--color-card);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+
+  // Zeplin: 글자는 이미지보다 왼쪽 3px 안쪽, 연도는 오른쪽 5px 안쪽에서 시작
+  padding-inline: 3px 5px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.year {
+  flex-shrink: 0;
+}
+
+.image {
+  overflow: hidden;
+  position: relative;
+  margin-block-start: 9px;
+  aspect-ratio: 360 / 227;
+  border-radius: 5px;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+// 본문은 6줄까지만 보여 주고 말줄임
+.description {
+  overflow: hidden;
+  display: -webkit-box;
+  margin: 20px 0 0;
+  padding-inline-start: 3px;
+  font-size: 14px;
+  line-height: 17px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
