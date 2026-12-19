@@ -2,7 +2,7 @@
 
 .form {
   position: relative;
-  margin: 115px auto 0;
+  margin: 106px auto 0;
   max-inline-size: 500px;
 
   @include bp.mobile {
@@ -67,7 +67,7 @@
   flex-shrink: 0;
   padding: 0;
   block-size: 100%;
-  inline-size: 52px;
+  inline-size: 56px;
   border: 0;
   background-color: transparent;
   place-items: center;
