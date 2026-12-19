@@ -1,0 +1,15 @@
+// 시안은 1680px 폭 기준. 더 좁은 화면은 데스크톱 우선으로 아래 두 구간에서 조정한다.
+$tablet: 1280px;
+$mobile: 768px;
+
+@mixin tablet {
+  @media (width < $tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (width < $mobile) {
+    @content;
+  }
+}

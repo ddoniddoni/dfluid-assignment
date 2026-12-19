@@ -1,3 +1,5 @@
+@use "../styles/breakpoints" as bp;
+
 // 디자인 토큰: https://recruit.dfluid.kr/spec.html (1680px 폭 기준)
 :root {
   --font-heading: var(--font-exo-2), sans-serif;
@@ -20,20 +22,43 @@
   --color-invalid: #f63;
   --container-max: 1680px;
   --container-padding: 80px;
+
+  @include bp.tablet {
+    --container-padding: 40px;
+  }
+
+  @include bp.mobile {
+    --container-padding: 20px;
+  }
 }
 
+// 자간(em)은 body에만 주면 16px 기준 px 값으로 굳어 상속되므로, 요소마다 자기 글자 크기로 계산되게 한다
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  letter-spacing: var(--letter-spacing);
+}
+
+img {
+  display: block;
+  block-size: auto;
+  max-inline-size: 100%;
+}
+
+// 폼 요소는 기본으로 글꼴을 상속하지 않으므로 맞춰 준다
+button,
+input {
+  font: inherit;
+  color: inherit;
 }
 
 body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--color-text);
-  letter-spacing: var(--letter-spacing);
   background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -49,6 +74,10 @@ body {
   font-size: 48px;
   font-weight: 400;
   line-height: 1.5;
+
+  @include bp.mobile {
+    font-size: 32px;
+  }
 }
 
 // 화면에는 숨기고 스크린 리더에는 읽히게

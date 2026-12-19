@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${exo2.variable} ${montserrat.variable}`}>
+    <html lang="en" className={`${exo2.variable} ${montserrat.variable}`}>
       <body>{children}</body>
     </html>
   );
