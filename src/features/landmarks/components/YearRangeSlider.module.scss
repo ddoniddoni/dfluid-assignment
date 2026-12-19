@@ -56,6 +56,7 @@ $thumb: 40px;
   font-family: var(--font-heading);
   font-size: 14px;
   color: #fff;
+  letter-spacing: normal;
   border-radius: 50%;
   background-color: var(--color-slider-track);
   transition: background-color 0.15s;
@@ -107,6 +108,11 @@ $thumb: 40px;
     border: 0;
     border-radius: 50%;
     background-color: transparent;
+  }
+
+  // 포커스 표시는 input 전체가 아니라 잡고 있는 핸들에만 그린다
+  &:focus-visible {
+    outline: none;
   }
 
   &:focus-visible::-webkit-slider-thumb {
