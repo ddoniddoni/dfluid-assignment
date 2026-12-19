@@ -4,7 +4,7 @@
   // Zeplin: 위 120px, 카드 끝 ~ 다음 섹션 110px
   padding-block: 120px 110px;
 
-  @include bp.mobile {
+  @include bp.phone {
     padding-block: 80px;
   }
 }

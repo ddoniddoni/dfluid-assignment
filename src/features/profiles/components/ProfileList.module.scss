@@ -8,7 +8,7 @@
   padding: 0;
   list-style: none;
 
-  @include bp.mobile {
+  @include bp.phone {
     grid-template-columns: 1fr;
     gap: 56px;
     margin-block-start: 56px;

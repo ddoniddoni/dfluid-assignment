@@ -23,11 +23,11 @@
   --container-max: 1680px;
   --container-padding: 80px;
 
-  @include bp.tablet {
+  @include bp.pad {
     --container-padding: 40px;
   }
 
-  @include bp.mobile {
+  @include bp.phone {
     --container-padding: 20px;
   }
 }
@@ -75,7 +75,7 @@ body {
   font-weight: 400;
   line-height: 1.5;
 
-  @include bp.mobile {
+  @include bp.phone {
     font-size: 32px;
   }
 }

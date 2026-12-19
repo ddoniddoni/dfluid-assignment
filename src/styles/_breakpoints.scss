@@ -1,15 +1,22 @@
-// 시안은 1680px 폭 기준. 더 좁은 화면은 데스크톱 우선으로 아래 두 구간에서 조정한다.
-$tablet: 1280px;
-$mobile: 768px;
+// 화면 구간. 모든 스타일은 여기 믹스인만 쓴다 (phone ~767px, pad 768~1279px, pc 1280px~)
+// 명세는 1680px 폭만 정하므로, 널리 쓰이는 768px과 1280px(Tailwind의 md, xl)을 기준으로 잡았다
+$pad: 768px;
+$pc: 1280px;
 
-@mixin tablet {
-  @media (width < $tablet) {
+@mixin phone {
+  @media (width < $pad) {
     @content;
   }
 }
 
-@mixin mobile {
-  @media (width < $mobile) {
+@mixin pad {
+  @media ($pad <= width < $pc) {
+    @content;
+  }
+}
+
+@mixin pc {
+  @media (width >= $pc) {
     @content;
   }
 }
