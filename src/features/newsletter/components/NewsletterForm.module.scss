@@ -1,1 +1,102 @@
-// NewsletterForm 스타일. 클래스: .form .label .field .input .submit .error
+@use "../../../styles/breakpoints" as bp;
+
+.form {
+  position: relative;
+  margin: 115px auto 0;
+  max-inline-size: 500px;
+
+  @include bp.mobile {
+    margin-block-start: 56px;
+  }
+}
+
+.label {
+  display: block;
+  margin-block-end: 16px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+// 상태별 테두리: data-status = idle | valid | invalid
+.field {
+  display: flex;
+  align-items: center;
+  block-size: 50px;
+  border: 1px solid #fff;
+  border-radius: 7px;
+  background-color: var(--color-input-background);
+  transition: border-color 0.15s;
+  backdrop-filter: blur(5px);
+
+  &[data-status="valid"] {
+    border-color: var(--color-valid);
+  }
+
+  &[data-status="invalid"] {
+    border-color: var(--color-invalid);
+  }
+
+  // 입력창 자체의 outline은 지우고, 포커스 표시는 입력창 전체 테두리 바깥에 그린다
+  &:focus-within {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+.input {
+  flex: 1;
+  padding: 0 0 0 15px;
+  block-size: 100%;
+  min-inline-size: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  border: 0;
+  outline: none;
+  background-color: transparent;
+
+  &::placeholder {
+    opacity: 1;
+    color: #fff;
+  }
+}
+
+.submit {
+  cursor: pointer;
+  display: grid;
+  flex-shrink: 0;
+  padding: 0;
+  block-size: 100%;
+  inline-size: 52px;
+  border: 0;
+  background-color: transparent;
+  place-items: center;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  img {
+    transition: opacity 0.15s;
+  }
+}
+
+// 잘못된 이메일일 때 전송 아이콘을 회색으로 흐리게 (Figma 가이드 기준)
+.field[data-status="invalid"] .submit img {
+  opacity: 0.5;
+}
+
+// Figma 'Input validation' 가이드: 입력 글자와 같은 선에서 시작한다.
+// 섹션 높이(740px)에 영향을 주지 않도록 입력창 바로 아래에 띄워 둔다
+.error {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--color-invalid);
+  line-height: 22px;
+  text-align: start;
+  inset-inline: 16px 0;
+}

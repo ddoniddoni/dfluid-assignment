@@ -1,1 +1,44 @@
-// NewsletterSection 스타일. 클래스: .section .content .title .description .divider .caption
+@use "../../../styles/breakpoints" as bp;
+
+// 배경(NewsletterBackground)은 z-index: -1로 이 섹션 안에만 깔리도록 isolation으로 쌓임 맥락을 만든다
+.section {
+  position: relative;
+  padding-block: 152px;
+  min-block-size: 740px;
+  color: #fff;
+  text-align: center;
+  isolation: isolate;
+
+  @include bp.mobile {
+    padding-block: 80px;
+    min-block-size: 0;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.description {
+  margin: 23px 0 0;
+  font-size: 18px;
+  color: var(--color-on-image-body);
+  line-height: 30px;
+}
+
+.divider {
+  margin: 32px 0;
+  block-size: 0;
+  border: 0;
+  border-block-start: 1px solid var(--color-on-image-divider);
+}
+
+.caption {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-on-image-caption);
+  line-height: 22px;
+}

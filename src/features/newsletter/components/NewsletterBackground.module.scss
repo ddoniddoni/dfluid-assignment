@@ -1,1 +1,15 @@
-// NewsletterBackground 스타일. 클래스: .background
+// 섹션 전체를 덮는 배경 + 검정 50% 오버레이.
+// 이미지가 들어오기 전(또는 실패 시)에도 흰 글자가 읽히도록 어두운 바탕색을 깔아 둔다.
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #2f3437;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-overlay);
+  }
+}
