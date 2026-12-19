@@ -7,6 +7,12 @@ npm install
 npm run dev
 ```
 
+뉴스레터 배경 사진은 [Unsplash API](https://unsplash.com/developers)에서 받습니다. 프로젝트 루트에 `.env.local`을 만들고 Access Key를 넣어 주세요. 키가 없으면 사진 대신 어두운 배경이 나옵니다.
+
+```
+UNSPLASH_ACCESS_KEY=발급받은_키
+```
+
 | 명령어 | 설명 |
 | --- | --- |
 | `npm run dev` | 개발 서버 실행 |
