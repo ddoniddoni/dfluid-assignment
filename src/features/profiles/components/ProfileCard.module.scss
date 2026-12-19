@@ -1,1 +1,39 @@
-// ProfileCard 스타일. 클래스: .card .image .title .description .link
+.image {
+  border-radius: 50%;
+}
+
+.title {
+  margin: 40px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.description {
+  margin: 24px 0 0;
+  font-size: 18px;
+  color: var(--color-text-body);
+  line-height: 30px;
+}
+
+.link {
+  display: inline-block;
+  margin-block-start: 24px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-link);
+  line-height: 30px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.15s;
+
+  &:hover {
+    color: var(--color-link-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}

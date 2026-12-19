@@ -1,1 +1,21 @@
-// ProfileList 스타일. 클래스: .list .placeholder
+@use "../../../styles/breakpoints" as bp;
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 70px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.mobile {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    margin-block-start: 56px;
+  }
+}
+
+// 순서를 섞는 동안 보이는 자리 표시. 카드 높이만큼 공간을 잡아 화면이 밀리지 않게 한다
+.placeholder {
+  min-block-size: 352px;
+}
