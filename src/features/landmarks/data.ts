@@ -1,6 +1,6 @@
 import type { Landmark } from "./types";
 
-// 본문은 시안 원문 그대로다. \u00a0은 원문에 있는 줄바꿈 없는 공백으로, 시안과 같은 자리에서 줄이 나뉘게 한다
+// 본문은 시안 원문이다. 원문의 줄바꿈 없는 공백은 카드 폭이 달라지면 줄이 일찍 끊겨 일반 공백으로 바꿨다
 export const LANDMARKS: readonly Landmark[] = [
   {
     id: "pisa",
@@ -10,7 +10,7 @@ export const LANDMARKS: readonly Landmark[] = [
     region: "europe",
     image: "/images/card-pisa.png",
     description:
-      "The\u00a0Leaning Tower of Pisa, or simply the\u00a0Tower of Pisa\u00a0(torre di Pisa), is the\u00a0campanile, or freestanding bell tower, of\u00a0Pisa Cathedral. It is known for its nearly four-degree lean, the result of an unstable\u00a0foundation. The tower is one of three structures in the\u00a0Pisa's Cathedral Square (Piazza del Duomo), which includes the cathedral and\u00a0Pisa Baptistry.",
+      "The Leaning Tower of Pisa, or simply the Tower of Pisa (torre di Pisa), is the campanile, or freestanding bell tower, of Pisa Cathedral. It is known for its nearly four-degree lean, the result of an unstable foundation. The tower is one of three structures in the Pisa's Cathedral Square (Piazza del Duomo), which includes the cathedral and Pisa Baptistry.",
   },
   {
     id: "sagrada-familia",
@@ -20,7 +20,7 @@ export const LANDMARKS: readonly Landmark[] = [
     region: "europe",
     image: "/images/card-sagrada-familia.png",
     description:
-      'The\u00a0Basílica i Temple Expiatori de la Sagrada Família,\u00a0otherwise known as\u00a0Sagrada Família, is a church under construction in the\u00a0Eixample\u00a0district of\u00a0Barcelona,\u00a0Catalonia,\u00a0Spain. It is the largest unfinished Catholic church in the world. Designed by\u00a0Catalan\u00a0architect\u00a0Antoni Gaudí\u00a0(1852–1926), in 2005 his work on Sagrada Família was added to an existing (1984)\u00a0UNESCO\u00a0World Heritage Site, "Works of Antoni Gaudí".\u00a0On 7 November 2010,\u00a0Pope Benedict\u00a0XVI\u00a0consecrated the church and proclaimed it a\u00a0minor basilica.',
+      'The Basílica i Temple Expiatori de la Sagrada Família, otherwise known as Sagrada Família, is a church under construction in the Eixample district of Barcelona, Catalonia, Spain. It is the largest unfinished Catholic church in the world. Designed by Catalan architect Antoni Gaudí (1852–1926), in 2005 his work on Sagrada Família was added to an existing (1984) UNESCO World Heritage Site, "Works of Antoni Gaudí". On 7 November 2010, Pope Benedict XVI consecrated the church and proclaimed it a minor basilica.',
   },
   {
     id: "fallingwater",
