@@ -6,7 +6,7 @@ export function NewsletterSection() {
   return (
     <section className={styles.section} aria-labelledby="newsletter-section-title">
       <NewsletterBackground />
-      <div className={`${styles.content} container`}>
+      <div className="container">
         <h2 id="newsletter-section-title" className={styles.title}>
           Sed ut perspiciatis unde omnis
         </h2>

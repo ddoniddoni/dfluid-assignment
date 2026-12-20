@@ -9,7 +9,7 @@ interface ProfileCardProps {
 
 export function ProfileCard({ profile }: ProfileCardProps) {
   return (
-    <article className={styles.card}>
+    <article>
       <Image className={styles.image} src={profile.image} alt="" width={108} height={108} />
       <h3 className={styles.title}>{profile.title}</h3>
       <p className={styles.description}>{profile.description}</p>
