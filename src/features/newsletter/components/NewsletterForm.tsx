@@ -16,7 +16,6 @@ export function NewsletterForm() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (status !== "valid") return;
   };
 
   return (
