@@ -25,10 +25,10 @@ export function YearRangeSlider({ value, onChange }: YearRangeSliderProps) {
   const moveFrom = (index: number) => onChange([YEAR_STOPS[Math.min(index, to - 1)], value[1]]);
   const moveTo = (index: number) => onChange([value[0], YEAR_STOPS[Math.max(index, from + 1)]]);
 
-  // 눈금을 누르면 더 가까운 핸들이 그 자리로 온다
-  const moveNearest = (index: number) => {
-    if (Math.abs(index - from) < Math.abs(index - to)) moveFrom(index);
-    else moveTo(index);
+  // 시작 연도보다 뒤의 눈금을 누르면 종료 연도가, 앞의 눈금을 누르면 시작 연도가 그 값으로 바뀐다
+  const selectStop = (index: number) => {
+    if (index > from) moveTo(index);
+    else if (index < from) moveFrom(index);
   };
 
   return (
@@ -47,7 +47,7 @@ export function YearRangeSlider({ value, onChange }: YearRangeSliderProps) {
             style={{ "--position": index / LAST_INDEX } as CSSProperties}
             data-selected={(index >= from && index <= to) || undefined}
             aria-hidden="true"
-            onClick={() => moveNearest(index)}
+            onClick={() => selectStop(index)}
           >
             {year}
           </span>
