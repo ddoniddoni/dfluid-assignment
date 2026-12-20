@@ -47,7 +47,7 @@ export function YearRangeSlider({ value, onChange }: YearRangeSliderProps) {
         ))}
 
         <label className="visually-hidden" htmlFor={fromId}>
-          From
+          Start year
         </label>
         <input
           id={fromId}
@@ -61,7 +61,7 @@ export function YearRangeSlider({ value, onChange }: YearRangeSliderProps) {
         />
 
         <label className="visually-hidden" htmlFor={toId}>
-          To
+          End year
         </label>
         <input
           id={toId}
