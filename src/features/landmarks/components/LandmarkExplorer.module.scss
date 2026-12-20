@@ -21,6 +21,9 @@
   scroll-padding-inline: var(--container-padding);
   scroll-snap-type: x proximity;
 
+  // 스크롤바는 숨긴다. 잘려 보이는 다음 카드가 옆으로 넘길 수 있다는 표시를 대신한다
+  scrollbar-width: none;
+
   &:focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: -2px;
