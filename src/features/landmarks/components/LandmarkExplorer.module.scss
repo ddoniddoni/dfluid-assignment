@@ -24,11 +24,6 @@
     outline-offset: -2px;
   }
 
-  @include bp.pc {
-    overflow-x: visible;
-    margin-inline: 0;
-  }
-
   @include bp.phone {
     margin-block-start: 40px;
   }
@@ -41,22 +36,11 @@
   padding: 0 var(--container-padding);
   inline-size: max-content;
   list-style: none;
-
-  @include bp.pc {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding: 0;
-    inline-size: auto;
-  }
 }
 
 .item {
   inline-size: min(400px, 80vw);
   scroll-snap-align: start;
-
-  @include bp.pc {
-    inline-size: auto;
-  }
 }
 
 .empty {
