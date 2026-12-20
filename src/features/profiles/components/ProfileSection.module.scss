@@ -1,7 +1,6 @@
 @use "../../../styles/breakpoints" as bp;
 
 .section {
-  // Zeplin: 위 120px, 카드 끝 ~ 다음 섹션 110px
   padding-block: 120px 110px;
 
   @include bp.phone {
@@ -9,7 +8,6 @@
   }
 }
 
-// 시안은 "…share like / never before"로 직접 줄을 바꿨다. 같은 자리에서 끊기는 너비를 준다
 .title {
   max-inline-size: 640px;
 }

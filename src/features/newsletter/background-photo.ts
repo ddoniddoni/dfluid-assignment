@@ -12,7 +12,6 @@ const RANDOM_PHOTO_URL = `https://api.unsplash.com/photos/random?${new URLSearch
   content_filter: "high",
 })}`;
 
-/** 쿠키는 사용자가 고칠 수 있으므로, Unsplash 주소가 맞는지 확인하고 쓴다. */
 function isBackgroundPhoto(value: unknown): value is BackgroundPhoto {
   if (typeof value !== "object" || value === null) return false;
 
@@ -27,7 +26,6 @@ function isBackgroundPhoto(value: unknown): value is BackgroundPhoto {
   );
 }
 
-/** 이 브라우저에 저장된 배경 사진. 없거나 값이 잘못됐으면 null */
 export async function readBackgroundPhoto(): Promise<BackgroundPhoto | null> {
   const saved = (await cookies()).get(COOKIE_NAME)?.value;
   if (!saved) return null;
@@ -40,7 +38,6 @@ export async function readBackgroundPhoto(): Promise<BackgroundPhoto | null> {
   }
 }
 
-/** 쿠키를 쓸 수 있는 곳(라우트 핸들러)에서만 부른다. */
 export async function saveBackgroundPhoto(photo: BackgroundPhoto) {
   (await cookies()).set(COOKIE_NAME, JSON.stringify(photo), {
     httpOnly: true,
@@ -49,7 +46,6 @@ export async function saveBackgroundPhoto(photo: BackgroundPhoto) {
   });
 }
 
-/** Unsplash에서 사진 한 장을 무작위로 받는다. 실패하면(한도 초과, 시간 초과 등) null */
 export async function fetchRandomPhoto(): Promise<BackgroundPhoto | null> {
   try {
     const response = await fetch(RANDOM_PHOTO_URL, {

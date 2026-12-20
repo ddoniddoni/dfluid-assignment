@@ -17,7 +17,6 @@ export function NewsletterForm() {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (status !== "valid") return;
-    // 제출 이후 동작은 시안에 없으므로 별도로 정의한다
   };
 
   return (
@@ -25,7 +24,6 @@ export function NewsletterForm() {
       <label className={styles.label} htmlFor={inputId}>
         Subscribe to our newsletter
       </label>
-      {/* 테두리 색은 data-status(idle | valid | invalid)로 스타일링한다 */}
       <div className={styles.field} data-status={status}>
         <input
           id={inputId}

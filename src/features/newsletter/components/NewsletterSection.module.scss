@@ -1,6 +1,5 @@
 @use "../../../styles/breakpoints" as bp;
 
-// 배경(NewsletterBackground)은 z-index: -1로 이 섹션 안에만 깔리도록 isolation으로 쌓임 맥락을 만든다
 .section {
   position: relative;
   padding-block: 152px;

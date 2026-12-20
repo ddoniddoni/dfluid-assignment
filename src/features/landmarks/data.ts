@@ -1,6 +1,5 @@
 import type { Landmark } from "./types";
 
-// 본문은 시안 원문이다. 원문의 줄바꿈 없는 공백은 카드 폭이 달라지면 줄이 일찍 끊겨 일반 공백으로 바꿨다
 export const LANDMARKS: readonly Landmark[] = [
   {
     id: "pisa",

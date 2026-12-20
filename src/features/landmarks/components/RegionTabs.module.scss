@@ -1,7 +1,5 @@
 @use "../../../styles/breakpoints" as bp;
 
-// 알약 모양 바깥 틀 (fieldset 기본 테두리·여백·최소 너비를 초기화)
-// 오타 Ameria를 America로 고쳐 글자가 늘어난 만큼은 탭 사이 간격에서 줄여, 틀 너비를 시안(408px)에 맞춘다
 .tabs {
   display: flex;
   justify-content: space-between;
@@ -31,7 +29,6 @@
     color 0.15s,
     background-color 0.15s;
 
-  // 좁은 화면: 여백을 줄여 한 줄에 맞춘다. 더 좁아지면 탭 폭이 함께 줄고, 글자는 크기 그대로 가운데에 남는다
   @include bp.phone {
     flex-shrink: 1;
     padding-inline: 10px;
@@ -42,13 +39,11 @@
     background-color: rgb(0 0 0 / 6%);
   }
 
-  // 선택된 탭: radio가 checked인 label
   &:has(:checked) {
     color: #fff;
     background-color: var(--color-text);
   }
 
-  // radio는 화면에서 숨겼으므로 키보드 포커스는 label에 그린다
   &:has(:focus-visible) {
     outline: 2px solid var(--color-link);
     outline-offset: 2px;

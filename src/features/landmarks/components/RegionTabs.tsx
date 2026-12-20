@@ -9,10 +9,6 @@ interface RegionTabsProps {
   onChange: (value: RegionFilter) => void;
 }
 
-/**
- * 여러 대륙 중 하나만 고르는 필터라 네이티브 radio 그룹으로 만든다.
- * 방향키 이동·선택 상태 낭독을 브라우저가 처리하고, 탭 모양은 label에 스타일링한다.
- */
 export function RegionTabs({ value, onChange }: RegionTabsProps) {
   const name = useId();
 

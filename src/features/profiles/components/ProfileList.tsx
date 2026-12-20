@@ -7,7 +7,6 @@ import { ProfileCard } from "./ProfileCard";
 import styles from "./ProfileList.module.scss";
 
 export async function ProfileList() {
-  // 프리렌더 결과에 순서가 굳지 않도록, 요청 시점에 섞는다
   await io();
   const profiles = shuffle(PROFILES);
 
