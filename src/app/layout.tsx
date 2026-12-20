@@ -14,6 +14,8 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: "dfluid-assignment",
+  description:
+    "Profile cards, a newsletter signup and landmarks you can filter by continent and year.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
